@@ -9,6 +9,10 @@ Everything is in `index.html`. There is nothing to install or build.
 1. Make the repository public: Settings > General > Danger Zone > Change visibility.
 2. Go to Settings > Pages. Under Branch, choose `main` and `/ (root)`, then Save.
 
+## Install it as an app
+
+Open the website in Chrome on Android, tap the three-dot menu, then Add to Home screen > Install.
+
 ## Change the place
 
 Edit the `PLACE` line near the top of the script in `index.html`:

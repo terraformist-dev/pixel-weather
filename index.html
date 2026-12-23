@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixel Thames weather</title>
 <meta name="claude:search" content="A pixel art weather app. A dithered London riverside scene changes colour, light and weather as you drag along a 24-hour temperature chart. Buttons play the whole day or force sun, cloud, rain, snow or fog. Retro, animated weather card.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2a1030">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&display=swap">
 <style>
 :root{--page:#ec9a5a;--ink:#2a1030;--hi:#fff3c4;--on:#2a1030}
@@ -270,7 +273,7 @@ function label(){const k=kindAt(hour);let s=NAME[k];const nightish=hour<day.rise
  const a=$('slide');a.setAttribute('aria-valuenow',hour);a.setAttribute('aria-valuetext',`${clock(hour)}, ${s}, ${Math.round(tempAt(hour))} degrees`)}
 function paintPage(){const c=n=>[0,1,2].map(i=>S[n*3+i]),r=document.documentElement.style,dk=S[36],pg=c(5).map((v,i)=>Math.round(mix(v,c(1)[i],clamp(dk*1.2)))),
  rgb=v=>`rgb(${v.map(Math.round)})`,lum=pg[0]*.3+pg[1]*.59+pg[2]*.11;
- r.setProperty('--page',rgb(pg));r.setProperty('--ink',rgb(c(0)));r.setProperty('--hi',rgb(c(7)));r.setProperty('--on',lum>115?rgb(c(0)):rgb(c(7)))}
+ r.setProperty('--page',rgb(pg));document.querySelector('meta[name=theme-color]').content=rgb(pg);r.setProperty('--ink',rgb(c(0)));r.setProperty('--hi',rgb(c(7)));r.setProperty('--on',lum>115?rgb(c(0)):rgb(c(7)))}
 let clockT=0;
 function refresh(){goal=target(hour);const n=fmt(tempAt(hour));if(n!==newT){oldT=newT||n;newT=n;rollAt=clockT}label();
  if(still){S=goal;paintPage();draw(3)}}
@@ -311,6 +314,7 @@ async function loadLive(){
 
 $('place').textContent=PLACE.name;
 newT=oldT=fmt(tempAt(hour));buttons();fit();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,120)});
 let last=0;
 function loop(ms){requestAnimationFrame(loop);const dt=ms-last;if(dt<62)return;last=ms;const s=Math.min(dt,200)/1000;clockT+=s;
@@ -318,4 +322,5 @@ function loop(ms){requestAnimationFrame(loop);const dt=ms-last;if(dt<62)return;l
  if(moved)paintPage();draw(clockT)}
 if(!still)requestAnimationFrame(loop);
 loadLive();setInterval(loadLive,18e5);
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }</script></body></html>
